@@ -65,8 +65,8 @@ h1{margin-top:12px;font-size:clamp(46px,10vw,112px);font-weight:900;line-height:
 .hrow .cta{flex:1 1 300px;max-width:400px}
 @media (max-width:640px){.hrow .cta{max-width:none}}
 .street{width:100%;height:clamp(270px,36.6vw,560px);object-fit:cover;object-position:50% 60%;margin-top:10px}
-/* 큰 모니터: 그림이 위아래로 잘리지 않게 통째로 보여 주고 양옆은 배경으로 자연스럽게 흐려짐 */
-@media (min-width:1531px){.street{display:block;width:auto;max-width:100%;height:auto;aspect-ratio:2400/880;max-height:600px;margin:10px auto 0;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
+/* 노트북·큰 모니터: 가게 7곳이 다 나오는 넓은 그림을 화면 폭에 맞춰 통째로 (위아래·양옆 안 잘림) */
+@media (min-width:1024px){.street{height:auto;aspect-ratio:3600/880}}
 
 /* 숫자 */
 .nums .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px;padding-top:28px;padding-bottom:28px}
@@ -180,6 +180,7 @@ footer p+p{margin-top:8px}
   </div>
   <picture>
     <source media="(max-width:640px)" srcset="/assets/family/street-m.webp">
+    <source media="(min-width:1024px)" srcset="/assets/family/street-w.webp">
     <img class="street" src="/assets/family/street.webp" alt="U+ 매장을 가운데 두고 플러스가 달린 카페, 빵집, 미용실, 세탁소가 나란히 선 거리" fetchpriority="high">
   </picture>
 </section>
