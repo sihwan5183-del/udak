@@ -22,3 +22,5 @@
 /phone_landing.html  /shop  302
 /allinone  /shop  302
 /allinone.html  /shop  302
+# 20261217 제휴 업체 QR 상담 신청 페이지 (/p/코드) — 접수는 'B2B 제휴 제안' CRM으로 감
+/p/*  /partner.html  200
