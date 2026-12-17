@@ -59,13 +59,60 @@ h3{font-weight:900;letter-spacing:-.03em;line-height:1.3;text-wrap:balance}
 
 .goods{margin-top:26px;display:grid;gap:14px}
 @media (min-width:800px){.goods{grid-template-columns:1fr 1fr;gap:20px}}
-.good{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1.5px solid var(--ln);border-radius:14px;background:#fff}
-.good img{flex:none;width:104px;height:104px;object-fit:contain}
-.good h3{font-size:20px}
-.good .won{margin-top:2px;font-size:clamp(28px,3.4vw,36px);font-weight:900;line-height:1.2;letter-spacing:-.04em;color:var(--pk)}
+.good{display:flex;flex-direction:column;padding:18px 18px 20px;border:1.5px solid var(--ln);border-radius:14px;background:#fff}
+.gh{display:flex;align-items:center;gap:16px}
+.gh img{flex:none;width:112px;height:112px;object-fit:contain}
+.gh .tag{margin-top:0}
+.gh h3{margin-top:6px;font-size:clamp(22px,2.4vw,26px)}
+.can{margin:14px 0 16px;padding-top:14px;border-top:1.5px solid var(--ln);font-size:17px;line-height:1.5}
+.can li{position:relative;padding-left:26px}
+.can li+li{margin-top:7px}
+.can li::before{content:"";position:absolute;left:3px;top:.36em;width:12px;height:6px;border-left:3px solid var(--pk);border-bottom:3px solid var(--pk);transform:rotate(-45deg)}
+.good .won{margin-top:auto;font-size:clamp(30px,3.6vw,38px);font-weight:900;line-height:1.2;letter-spacing:-.04em;color:var(--pk)}
 .good .day{font-size:16px;color:var(--g1)}
-.down{margin-top:14px;padding:16px 18px;border:1.5px solid var(--pk);border-radius:14px;background:var(--pk-l);font-size:17px;line-height:1.6}
-.down b{font-weight:900;color:var(--pk-d)}
+.both{margin-top:14px;padding:14px 18px;border:1.5px solid var(--ln);border-radius:14px;background:var(--bg);font-size:17px;line-height:1.6}
+.both b{font-weight:900}
+.ages{margin-top:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 10px;align-items:end;text-align:center}
+@media (min-width:700px){.ages{grid-template-columns:repeat(4,1fr)}}
+.ages img{width:100%;max-width:210px;margin:0 auto}
+.ages b{display:block;margin-top:2px;font-size:21px;font-weight:900;letter-spacing:-.03em}
+.ages p{font-size:16px;line-height:1.45;color:var(--g1)}
+.cuts{margin-top:24px;display:grid;gap:12px}
+@media (min-width:800px){.cuts{grid-template-columns:1fr 1fr;gap:20px}}
+.cuts li{padding:18px;border:1.5px solid var(--pk);border-radius:14px;background:#fff}
+.cuts h3{font-size:20px}
+.cuts p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:4px}
+.cuts s{font-size:18px;color:var(--g2)}
+.cuts b{font-size:clamp(32px,3.8vw,42px);font-weight:900;line-height:1.2;letter-spacing:-.04em;color:var(--pk)}
+
+/* 휴대폰 특별 제휴 혜택 — 맨 마지막, 신청서 바로 앞 */
+.spe{background:var(--ch);color:#fff}
+.spe .lead{color:#D9DADF}
+.spe .kick{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:8px;background:var(--pk);font-size:16px;font-weight:800;line-height:1.4}
+.spe h2{text-wrap:balance}
+.phs{margin-top:24px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:700px){.phs{grid-template-columns:repeat(4,1fr);gap:14px}}
+.phs li{padding:14px 8px 12px;border-radius:12px;background:#fff;color:var(--ink);text-align:center}
+.phs img{width:100%;height:118px;object-fit:contain}
+.phs p{margin-top:8px;font-size:16px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.plans{margin-top:22px;display:grid;gap:12px}
+.plans>li{overflow:hidden;border-radius:14px;background:#fff;color:var(--ink)}
+.pl{padding:11px 18px;background:var(--pk-l);border-bottom:1.5px solid #F3C3DD;font-size:17px;font-weight:700;line-height:1.35;color:var(--pk-d)}
+.pl b{font-size:21px;font-weight:900;letter-spacing:-.03em}
+.pb{padding:16px 18px 18px}
+.pb+.pb{border-top:1.5px solid var(--ln)}
+.pb h3{font-size:clamp(21px,2.6vw,26px)}
+.pb h3 i{font-style:normal;color:var(--pk)}
+.pb p{margin-top:6px;font-size:17px;line-height:1.55;color:var(--g1)}
+.pb.pic{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pb.pic>div{min-width:0}
+.pb.pic img{flex:none;width:92px;height:92px;object-fit:contain}
+@media (min-width:700px){.plans>li{display:grid;grid-template-columns:250px 1fr}.pl{grid-row:1/span 2;display:flex;flex-direction:column;justify-content:center;border-bottom:0;border-right:1.5px solid #F3C3DD}.pl b{font-size:28px}.pb{grid-column:2}.pb.pic img{width:130px;height:110px}}
+.pick{display:flex;align-items:center;gap:10px;margin-top:12px}
+.pick span{flex:1 1 0;max-width:200px;padding:12px 10px;border:1.5px solid var(--ink);border-radius:8px;text-align:center;font-size:18px;font-weight:900}
+.pick em{font-style:normal;font-size:16px;color:var(--g1)}
+.spe .must{color:#D9DADF}
+.spe .must li::before{background:#D9DADF}
 .must{margin-top:18px;font-size:15px;line-height:1.65;color:var(--g1)}
 .must li{position:relative;padding-left:13px}
 .must li+li{margin-top:4px}
@@ -140,24 +187,71 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
 <section class="white"><div class="w sec">
   <ul class="scenes">
-    <li class="scene"><img src="/assets/partner/work.webp" width="1200" height="439" loading="lazy" alt="아빠가 회사에서 휴대폰으로 아기를 보는 모습"><h3>일하시면서도 내 아기가 보고 싶으실 때</h3><p>회사에서도 휴대폰으로 아기를 보시고, 말도 거실 수 있습니다.</p><span class="tag">우리집지킴이 2</span></li>
+    <li class="scene"><img src="/assets/partner/work.webp" width="1200" height="439" loading="lazy" alt="아빠가 회사에서 휴대폰으로 아기를 보는 모습"><h3>일하시면서도 <span class="nw">내 아기가</span> 보고 싶으실 때</h3><p>회사에서도 휴대폰으로 아기를 보시고, 말도 거실 수 있습니다.</p><span class="tag">우리집지킴이 2</span></li>
     <li class="scene"><img src="/assets/partner/door.webp" width="1200" height="461" loading="lazy" alt="산모님이 아기를 안은 채 휴대폰으로 문 앞 택배 기사님과 대화하는 모습"><h3>겨우 재우셨는데 택배가 왔을 때</h3><p>아기를 안으신 그대로 대답하세요. 문 앞에 누가 왔는지 휴대폰으로 보고 말씀하시면 됩니다.</p><span class="tag">도어캠</span></li>
   </ul>
 </div></section>
 
 <section><div class="w sec">
-  <h2>우리 아이 보시는 데 <span class="pk nw">하루 약 370원</span></h2>
-  <p class="lead">36개월 빌려 쓰시고, 끝나면 반납하시면 됩니다.</p>
+  <h2>우리 아이 <span class="pk nw">세 돌까지</span> 함께하겠습니다</h2>
+  <p class="lead">가장 손이 많이 가는 처음 3년입니다.</p>
+  <ol class="ages">
+    <li><img src="/assets/partner/age1.webp?v=2" width="356" height="250" loading="lazy" alt=""><b>집에 온 날</b><p>자는 얼굴만 봐도 좋은 때</p></li>
+    <li><img src="/assets/partner/age2.webp?v=2" width="356" height="290" loading="lazy" alt=""><b>첫돌</b><p>혼자 앉아 곰돌이와 놀 때</p></li>
+    <li><img src="/assets/partner/age3.webp" width="356" height="440" loading="lazy" alt=""><b>두 돌</b><p>두 팔 벌려 달려올 때</p></li>
+    <li><img src="/assets/partner/age4.webp" width="356" height="440" loading="lazy" alt=""><b class="pk">세 돌</b><p>촛불 세 개를 끄는 날</p></li>
+  </ol>
+</div></section>
+
+<section class="white"><div class="w sec">
+  <h2>우리 집에는 <span class="pk nw">어느 쪽이 필요하세요?</span></h2>
+  <p class="lead">둘 중 하나만 고르셔도 됩니다. 36개월 빌려 쓰시고, 끝나면 반납하시면 됩니다.</p>
   <ul class="goods">
-    <li class="good"><img src="/assets/partner/jikimi2.webp" width="302" height="211" loading="lazy" alt="우리집지킴이 2 실물"><div><h3>우리집지킴이 2</h3><p class="won">월 11,000원</p><p class="day">하루 약 370원</p></div></li>
-    <li class="good"><img src="/assets/partner/doorcam.webp" width="456" height="468" loading="lazy" alt="도어캠 실물"><div><h3>도어캠</h3><p class="won">월 14,300원</p><p class="day">하루 약 480원</p></div></li>
+    <li class="good"><div class="gh"><img src="/assets/partner/jikimi2.webp" width="302" height="211" loading="lazy" alt="우리집지킴이 2 실물"><div><span class="tag">아기 방</span><h3>우리집지킴이 2</h3></div></div>
+      <ul class="can"><li>집 밖에서도 아기 방을 휴대폰으로 보실 수 있습니다</li><li>움직임이나 소리가 나면 휴대폰으로 알려 드립니다</li><li>휴대폰으로 말을 거실 수 있습니다</li></ul>
+      <p class="won">월 11,000원</p><p class="day">하루 약 370원</p></li>
+    <li class="good"><div class="gh"><img src="/assets/partner/doorcam.webp" width="456" height="468" loading="lazy" alt="도어캠 실물"><div><span class="tag">현관문 밖</span><h3>도어캠</h3></div></div>
+      <ul class="can"><li>문 앞에 누가 왔는지 휴대폰으로 보실 수 있습니다</li><li>문을 열지 않고 대화하실 수 있습니다</li><li>문에 구멍을 뚫지 않고 설치합니다</li></ul>
+      <p class="won">월 14,300원</p><p class="day">하루 약 480원</p></li>
   </ul>
-  <p class="down">휴대폰을 <b>유플러스로 이용 중이시라면</b> 월 1,100원씩 더 내려갑니다. 우리집지킴이 2는 <b>9,900원</b>, 도어캠은 <b>13,200원</b>입니다. <span class="nw">(월 55,000원 이상 요금제)</span></p>
+  <p class="both">둘 다 쓰셔도 됩니다. 요금은 각각 나와서 <b class="nw">월 25,300원</b>입니다.</p>
   <ul class="must">
     <li>기기는 36개월 약정 임대이며, 중간에 해지하시면 기기를 반납하시고 반환금을 내셔야 합니다.</li>
     <li>택배비 4,400원은 받으실 때 한 번 내십니다. 설치 기사님을 부르시면 33,000원이 따로 들고, 도어캠을 <span class="nw">이중·삼중문</span>에 설치하시면 44,000원입니다.</li>
-    <li>도어캠은 건전지로 작동하며, 현관에 처마가 없거나 짧으면 설치하실 수 없습니다.</li>
+    <li>도어캠은 건전지로 작동하며, 한 번 교체하시면 최대 6개월 쓰실 수 있습니다. 현관에 처마가 없거나 짧으면 설치하실 수 없습니다.</li>
     <li>우리집지킴이 2의 정식 상품명은 LG U+ 우리집지킴이 Easy2+입니다.</li>
+  </ul>
+</div></section>
+
+<section><div class="w sec">
+  <h2>유플러스를 이용 중이시라면 <span class="pk nw">더 내려갑니다</span></h2>
+  <p class="lead">휴대폰 요금제가 월 55,000원 이상이시면 결합 할인을 받으실 수 있습니다.</p>
+  <ul class="cuts">
+    <li><h3>우리집지킴이 2</h3><p><s>월 11,000원</s><b>월 9,900원</b></p></li>
+    <li><h3>도어캠</h3><p><s>월 14,300원</s><b>월 13,200원</b></p></li>
+  </ul>
+</div></section>
+
+<section class="spe" id="special"><div class="w sec">
+  <p class="kick">제휴 고객님 특별 혜택</p>
+  <h2>휴대폰도 유플러스로 옮기시면<br>특가가 기다리고 있습니다</h2>
+  <p class="lead">이미 유플러스를 이용 중이셔도 기기변경 특별 혜택가로 챙겨 드립니다. 지금 쓰시는 요금제에 맞춰 보세요.</p>
+  <ul class="phs">
+    <li><img src="/assets/partner/s26.webp" loading="lazy" alt="갤럭시 S26"><p>갤럭시 S26</p></li>
+    <li><img src="/assets/partner/ip18.webp" loading="lazy" alt="아이폰 18 프로"><p>아이폰 18 프로</p></li>
+    <li><img src="/assets/partner/flip8.webp" loading="lazy" alt="갤럭시 Z 플립8"><p>갤럭시 Z 플립8</p></li>
+    <li><img src="/assets/partner/fold8.webp" loading="lazy" alt="갤럭시 Z 폴드8"><p>갤럭시 Z 폴드8</p></li>
+  </ul>
+  <ol class="plans">
+    <li><p class="pl"><b>85,000원</b> 이상 요금제</p><div class="pb"><h3>휴대폰 제휴 특가</h3><p>6개월만 쓰시면 됩니다. 그다음부터는 47,000원 이상 요금제로 자유롭게 바꾸실 수 있습니다.</p></div></li>
+    <li><p class="pl"><b>95,000원</b> 이상 요금제</p><div class="pb pic"><div><h3><i>+</i> 스마트워치 기기값 무료</h3><p>워치는 셀룰러 제품이라 월 11,000원 요금이 따로 있지만, 95,000원 이상 요금제를 쓰시는 동안에는 나오지 않습니다.</p></div><img src="/assets/partner/watch.webp" loading="lazy" alt="스마트워치"></div></li>
+    <li><p class="pl"><b>105,000원</b> 이상 요금제</p><div class="pb pic"><div><h3><i>+</i> 스마트 탭 기기값 무료</h3><p>탭도 셀룰러 제품이라 월 22,000원 요금이 따로 있으며, 105,000원 요금제에서는 그중 11,000원이 할인됩니다.</p></div><img src="/assets/partner/tab.webp" loading="lazy" alt="스마트 탭"></div>
+      <div class="pb ott"><h3><i>+</i> OTT 하나 무료</h3><p>아기 재우시고 보실 것 하나, 저희가 챙겨 드립니다.</p><div class="pick"><span>디즈니+</span><em>또는</em><span>티빙</span></div></div></li>
+  </ol>
+  <ul class="must">
+    <li>기종과 요금제에 따라 금액이 달라 상담하실 때 알려 드립니다.</li>
+    <li>워치와 탭은 휴대폰과 함께 가입하실 때 드리는 혜택이며, 각각 24개월 약정입니다.</li>
+    <li>요금제를 낮추시면 워치 월 11,000원, 탭 월 22,000원 요금이 나오고 OTT 혜택은 끝납니다.</li>
   </ul>
 </div></section>
 
@@ -207,10 +301,11 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       </fieldset>
 
       <fieldset id="ints"><legend>관심 있으신 것<small>여러 개 고르셔도 됩니다</small></legend>
-        <div class="chips">
+        <div class="chips odd">
           <label><input type="checkbox" name="int" value="우리집지킴이 2"><span>우리집지킴이 2</span></label>
           <label><input type="checkbox" name="int" value="도어캠"><span>도어캠</span></label>
-          <label><input type="checkbox" name="int" value="휴대폰"><span>휴대폰</span></label>
+          <label><input type="checkbox" name="int" value="휴대폰"><span>휴대폰 특가</span></label>
+          <label><input type="checkbox" name="int" value="스마트워치·탭"><span>스마트워치·탭</span></label>
           <label><input type="checkbox" name="int" value="기타"><span>기타</span></label>
         </div>
         <input class="in etc" type="text" id="intEtc" maxlength="50" aria-label="관심 있으신 것 직접 입력" placeholder="궁금하신 것을 적어 주세요" hidden>
