@@ -161,7 +161,7 @@ main{row-gap:0}
 <section><h2>원하는 색상</h2><div id="color" class="choices"></div><a id="skip" href="#conditions">가입 조건 바로 보기 ↓</a></section>
 <section id="conditions"><h2><em>01</em>가입 유형</h2><div id="kind" class="choices"></div><p id="kindText"></p></section>
 <section><h2><em>02</em>요금제</h2><div id="plan" class="choices wide"></div><div id="extra" hidden><div class="watchDeal"><div>플러스플랜 95 선택 시<strong>갤럭시 워치 9<br><span>기기값 무료</span></strong><small>*셀룰러 제품입니다.</small></div><img alt="갤럭시 워치 9 화이트와 블랙" loading="lazy" decoding="async" src="/assets/fold8-watch9/watch9.webp?v=20270101a"></div><input type="hidden" id="daily" value="상담 후 선택"><fieldset><legend>데일리플러스 혜택 1개 선택</legend><label class="benefit"><img alt="" src="/assets/fold8-watch9/daily-tving.png?v=20270101a"><div>티빙 모바일 라이트<small>모바일에서 티빙 콘텐츠 시청</small></div><input type="radio" name="dailyChoice" value="티빙 모바일 라이트"  onchange="document.getElementById('daily').value=this.value;render()"></label><label class="benefit"><img alt="" src="/assets/fold8-watch9/daily-googleone.png?v=20270101a"><div>구글원<small>클라우드 저장공간 월정액 할인</small></div><input type="radio" name="dailyChoice" value="구글원"  onchange="document.getElementById('daily').value=this.value;render()"></label><label class="benefit"><img alt="" src="/assets/fold8-watch9/daily-moazine.png?v=20270101a"><div>모아진<small>전자잡지 무제한 열람</small></div><input type="radio" name="dailyChoice" value="모아진"  onchange="document.getElementById('daily').value=this.value;render()"></label><label class="benefit"><img alt="" src="/assets/fold8-watch9/daily-sam.png?v=20270101a"><div>교보문고 sam<small>전자책 구독 이용권</small></div><input type="radio" name="dailyChoice" value="교보문고 sam"  onchange="document.getElementById('daily').value=this.value;render()"></label><label class="benefit"><img alt="" src="/assets/fold8-watch9/daily-genie.png?v=20270101a"><div>지니뮤직<small>음악 감상 300회 · 무제한 업그레이드 가능</small></div><input type="radio" name="dailyChoice" value="지니뮤직"  onchange="document.getElementById('daily').value=this.value;render()"></label><label class="benefit"><img alt="" src="/assets/fold8-watch9/daily-emoticon.png?v=20270101a"><div>카카오 이모티콘 플러스<small>카카오톡 이모티콘 구독</small></div><input type="radio" name="dailyChoice" value="카카오 이모티콘 플러스"  onchange="document.getElementById('daily').value=this.value;render()"></label><label class="benefit"><span aria-hidden="true">?</span><div>상담 후 선택</div><input type="radio" name="dailyChoice" value="상담 후 선택" checked onchange="document.getElementById('daily').value=this.value;render()"></label></fieldset><p>개통 후 서비스별 이용권 신청 또는 인증이 필요합니다. 구글원 이용권 종류와 지니뮤직 업그레이드에 따라 추가 요금이 발생할 수 있습니다.</p></div></section>
-<section><h2><em>03</em>할인 방식</h2><div id="discount" class="choices wide"></div><div class="box row"><b>유닥 지원금</b><b class="pink">−450,000원</b></div></section>
+<section><h2><em>03</em>할인 방식</h2><div id="discount" class="choices wide"></div><div class="box row"><b>유닥 지원금</b><b class="pink" id="ourSup">−670,000원</b></div></section>
 <section><h2><em>04</em>기기값 납부 방식</h2><div id="term" class="choices"></div><div id="receipt" class="box" aria-live="polite"></div><p>256GB 출시가 기준 예시입니다. 선택약정 할인은 약정 유효 기간에만 적용됩니다. 할부 수수료는 제외했으며 실제 지원금과 약정 기간, 청구액은 상담 시 확인해 주세요.</p></section>
 <section id="contact"><h2>상담 신청</h2><p id="chosen"></p><div id="fields"><label>현재 사용하고 있는 통신사</label><div id="carrier" class="choices"></div>
 <label>고객명<input id="customer" name="name" required maxlength="40" autocomplete="name" placeholder="이름을 입력해 주세요"></label>
@@ -197,7 +197,7 @@ $('product').src=photos[s.color];
 $('shade').textContent=opts.color[s.color];
 $('product').alt=opts.color[s.color]+' 색상 폴드8을 펼친 외부 모습';
 }
- const fee=s.plan?95000:85000,cut=s.discount?0:600000,principal=2278100-450000-cut,monthly=fee*(s.discount ? 0.75 : 1),months=[0,24,36][s.term],device=months?principal/months:0;
+ const fee=s.plan?95000:85000,cut=s.discount?0:600000,our=s.kind?450000:670000,principal=2278100-our-cut,monthly=fee*(s.discount ? 0.75 : 1),months=[0,24,36][s.term],device=months?principal/months:0;
  for(const [k,values] of Object.entries(opts)){
  if(!$(k).children.length)values.forEach((v,i)=>{
  const b=document.createElement('button');b.type='button';b.onclick=()=>choose(k,i);
@@ -209,8 +209,9 @@ $('product').alt=opts.color[s.color]+' 색상 폴드8을 펼친 외부 모습';
  $('discount').children[1].lastChild.textContent='내가 고른 요금제의 25% 할인 · 월 '+won(fee/4)+' 절약';
  $('kindText').textContent=s.kind?'LG U+를 유지하고 휴대폰만 바꿔요.':'쓰던 번호 그대로 다른 통신사에서 LG U+로 옮겨요.';
  $('extra').hidden=!s.plan;
+ $('ourSup').textContent='−'+won(our);
  const row=(a,b,c='')=>'<div class="row '+c+'"><span>'+a+'</span><b>'+b+'</b></div>';
- $('receipt').innerHTML=row('256GB 출시가','2,278,100원')+(cut?row('이통사지원금','−600,000원'):'')+row('유닥 지원금','−450,000원')+(s.plan?row('워치 9 기기값 (셀룰러)','0원','pink'):'')+row(months?'할부원금':'일시불 기기값',won(principal),'sum')+(months?row('월 기기값',won(device)):'')+row(s.discount?'월 통신요금 (25% 할인)':'월 통신요금',won(monthly))+row('월 예상 금액',won(monthly+device),'sum pink');
+ $('receipt').innerHTML=row('256GB 출시가','2,278,100원')+(cut?row('이통사지원금','−600,000원'):'')+row('유닥 지원금','−'+won(our))+(s.plan?row('워치 9 기기값 (셀룰러)','0원','pink'):'')+row(months?'할부원금':'일시불 기기값',won(principal),'sum')+(months?row('월 기기값',won(device)):'')+row(s.discount?'월 통신요금 (25% 할인)':'월 통신요금',won(monthly))+row('월 예상 금액',won(monthly+device),'sum pink');
  $('caption').textContent=months?'월 예상 · 할부 수수료 제외':'월 통신요금 · 기기값 별도';
  $('total').textContent=won(monthly+device);
  $('chosen').textContent=['폴드8 256GB',...['color','kind','plan','discount','term'].map(k=>opts[k][s[k]]),s.plan?'갤럭시 워치 9 (셀룰러) 기기값 무료':'',s.plan?$('daily').value:''].filter(Boolean).join(' · ');
