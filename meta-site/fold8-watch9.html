@@ -92,6 +92,12 @@ article{position:static;background:#fff;border:1px solid #ececf1}#story{margin-t
 /* 글꼴: 원본이 지정한 프리텐다드를 실제로 불러옴 (불러오는 파일의 글꼴 이름이 'Pretendard Variable') */
 body{font-family:'Pretendard Variable',"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 [hidden]{display:none!important}
+/* 머리줄 LG U+ 로고 (원본의 그림 공통 크기 규칙은 여기엔 안 먹게) */
+header span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-width:0}
+header img{display:block;flex:none;width:auto;height:20px;max-height:none;margin:0}
+@media(max-width:760px){header img{height:18px;margin:0}}
+@media(max-width:350px){header{font-size:12px}header span{gap:5px}header img{height:15px}header strong{font-size:26px}}
+@media(max-width:300px){header{font-size:11px;padding:0 14px}header span{gap:4px}header img{height:13px}header strong{font-size:23px}}
 #contact .agree{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0 0}
 #contact .agree label{display:flex;align-items:center;gap:8px;margin:0;cursor:pointer}
 #contact .agree input{display:block;flex:none;width:20px;height:20px;min-height:0;padding:0;margin:0;border-radius:4px;accent-color:#e80973}
@@ -113,7 +119,7 @@ main{row-gap:0}
 </style>
 </head>
 <body>
-<header><span>LG U+ 공식 파트너사 ㅣ 유플러스다이렉트</span><strong>유닥</strong></header>
+<header><span><img src="/assets/fold8-watch9/lgu.webp?v=20270101a" alt="LG U+">공식 파트너사 ㅣ 유플러스다이렉트</span><strong>유닥</strong></header>
 <main><div id="left"><article><h1>갤럭시 Z 폴드8</h1><p>복잡한 조건 없이, 심플하게</p><img id="product" style="aspect-ratio:508/397;filter:none" alt="크림 색상 폴드8을 펼친 외부 모습" src="/assets/fold8-watch9/fold8-cream.png?v=20270101a" fetchpriority="high" decoding="async"><p>201g　 ·　 메인 화면 193.2mm　 ·　 <span id="shade">크림</span></p></article><div id="story">
 <div class="chapter light"><h3>가방에 넣은 건 한 대.<br>꺼내 쓰는 화면은 두 개.</h3>
 <div class="lineup"><div><img data-phone="1" alt="라벤더">라벤더</div><div><img data-phone="2" alt="그라파이트">그라파이트</div><div><img data-phone="0" alt="크림">크림</div></div>
